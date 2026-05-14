@@ -1,0 +1,88 @@
+ERD for ERMS
+
+Entities:
+- Users
+- Applicants
+- JobPositions
+- Marks
+
+Attributes:
+Users:
+- id
+- name
+- username
+- email
+- password
+- user_role
+- applicant_id
+
+Applicants:
+- id
+- applicant_names
+- national_id
+- email
+- contact_number
+- application_date
+- user_id
+- job_position_id
+
+JobPositions:
+- id
+- position_name
+- department
+- required_qualification
+- description
+
+Marks:
+- id
+- applicant_id
+- job_position_id
+- score
+
+Relationships:
+- Users 1 --- 1 Applicants
+- Applicants many --- 1 JobPositions
+- Marks many --- 1 Applicants
+- Marks many --- 1 JobPositions
+
+Diagram:
+```mermaid
+flowchart LR
+  Users["Users\n(rectangle)"]
+  Applicants["Applicants\n(rectangle)"]
+  JobPositions["JobPositions\n(rectangle)"]
+  Marks["Marks\n(rectangle)"]
+
+  Users --> U_id((id))
+  Users --> U_name((name))
+  Users --> U_username((username))
+  Users --> U_email((email))
+  Users --> U_password((password))
+  Users --> U_role((user_role))
+  Users --> U_applicant_id((applicant_id))
+
+  Applicants --> A_id((id))
+  Applicants --> A_names((applicant_names))
+  Applicants --> A_national_id((national_id))
+  Applicants --> A_email((email))
+  Applicants --> A_contact((contact_number))
+  Applicants --> A_date((application_date))
+  Applicants --> A_user_id((user_id))
+  Applicants --> A_job_position_id((job_position_id))
+
+  JobPositions --> J_id((id))
+  JobPositions --> J_name((position_name))
+  JobPositions --> J_dept((department))
+  JobPositions --> J_qual((required_qualification))
+  JobPositions --> J_desc((description))
+
+  Marks --> M_id((id))
+  Marks --> M_applicant_id((applicant_id))
+  Marks --> M_job_position_id((job_position_id))
+  Marks --> M_score((score))
+
+  Users -->|1-to-1| Applicants
+  Applicants -->|many-to-1| JobPositions
+  Marks -->|many-to-1| Applicants
+  Marks -->|many-to-1| JobPositions
+```
